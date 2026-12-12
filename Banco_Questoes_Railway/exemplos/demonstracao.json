@@ -1,0 +1,115 @@
+{
+  "versao": 1,
+  "titulo": "Demonstração autoral — 12 questões",
+  "ano": "2026",
+  "questoes": [
+    {
+      "numero": 1,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Aritmética"],
+      "enunciado": "Um estudante separou 240 fichas de revisão. Em uma semana, resolveu 3/8 delas. Quantas fichas ainda faltam resolver?",
+      "alternativas": {"A": "90", "B": "120", "C": "150", "D": "180", "E": "210"},
+      "gabarito": "C",
+      "explicacao": "3/8 de 240 = 90. Portanto, restam 240 − 90 = 150 fichas."
+    },
+    {
+      "numero": 2,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Aritmética", "Razão e proporção"],
+      "enunciado": "De um total de 180 exercícios, Ana resolveu 1/3 pela manhã e 1/4 dos que restaram à tarde. Quantos exercícios ficaram sem resolução?",
+      "alternativas": {"A": "30", "B": "45", "C": "60", "D": "75", "E": "90"},
+      "gabarito": "E",
+      "explicacao": "Pela manhã foram resolvidos 60, restando 120. À tarde foram resolvidos 120/4 = 30. Sobram 120 − 30 = 90."
+    },
+    {
+      "numero": 3,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Porcentagem"],
+      "enunciado": "Um acervo contém 320 documentos. Se 15% já foram revisados, quantos documentos foram revisados?",
+      "alternativas": {"A": "48", "B": "32", "C": "40", "D": "64", "E": "80"},
+      "gabarito": "A",
+      "explicacao": "15% de 320 é 0,15 × 320 = 48."
+    },
+    {
+      "numero": 4,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Porcentagem"],
+      "enunciado": "Após um desconto de 20%, um produto passou a custar R$ 96,00. Qual era o preço antes do desconto?",
+      "alternativas": {"A": "R$ 100,00", "B": "R$ 110,00", "C": "R$ 115,20", "D": "R$ 120,00", "E": "R$ 126,00"},
+      "gabarito": "D",
+      "explicacao": "R$ 96 correspondem a 80% do preço inicial. Dividindo 96 por 0,80, encontramos R$ 120."
+    },
+    {
+      "numero": 5,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Regra de três"],
+      "enunciado": "Quatro pesquisadores conferem 84 registros em certo período. Mantido o mesmo ritmo individual, quantos registros sete pesquisadores conferem no mesmo período?",
+      "alternativas": {"A": "112", "B": "147", "C": "168", "D": "196", "E": "210"},
+      "gabarito": "B",
+      "explicacao": "Cada pesquisador confere 84/4 = 21 registros. Sete conferem 7 × 21 = 147."
+    },
+    {
+      "numero": 6,
+      "disciplina": "Raciocínio Lógico-Matemático",
+      "assuntos": ["Razão e proporção"],
+      "enunciado": "Em uma caixa, a razão entre fichas azuis e fichas verdes é 2:5. Se há 210 fichas no total, quantas são azuis?",
+      "alternativas": {"A": "42", "B": "50", "C": "60", "D": "84", "E": "150"},
+      "gabarito": "C",
+      "explicacao": "As sete partes da razão valem 210/7 = 30 fichas cada. As duas partes azuis totalizam 60."
+    },
+    {
+      "numero": 7,
+      "disciplina": "Língua Portuguesa",
+      "assuntos": ["Pontuação"],
+      "enunciado": "Em qual frase a vírgula está empregada para separar o vocativo?",
+      "alternativas": {"A": "Marina, confira o arquivo.", "B": "Os alunos, quando chegaram, entregaram os formulários.", "C": "Compramos lápis, canetas e papel.", "D": "Estudei, mas ainda tenho dúvidas.", "E": "Na terça-feira, houve revisão."},
+      "gabarito": "A",
+      "explicacao": "Marina é a pessoa a quem o pedido se dirige. A vírgula a separa do restante da oração."
+    },
+    {
+      "numero": 8,
+      "disciplina": "Língua Portuguesa",
+      "assuntos": ["Semântica / Sinônimos e antônimos"],
+      "enunciado": "Em 'A equipe adiou a reunião para sexta-feira', qual verbo pode substituir 'adiou' sem modificar o sentido?",
+      "alternativas": {"A": "antecipou", "B": "cancelou", "C": "confirmou", "D": "encerrou", "E": "postergou"},
+      "gabarito": "E",
+      "explicacao": "Adiar e postergar, nesse contexto, significam transferir a realização para um momento posterior."
+    },
+    {
+      "numero": 9,
+      "disciplina": "Língua Portuguesa",
+      "assuntos": ["Concordância verbal", "Concordância nominal"],
+      "enunciado": "Assinale a frase em que a concordância está adequada à norma-padrão.",
+      "alternativas": {"A": "Os registros foi conferido.", "B": "Os registros foram conferidos.", "C": "As fichas estava organizada.", "D": "A lista de tarefas foram atualizadas.", "E": "Os documentos ficou na mesa."},
+      "gabarito": "B",
+      "explicacao": "O sujeito plural 'os registros' concorda com 'foram' e com o particípio plural 'conferidos'."
+    },
+    {
+      "numero": 10,
+      "disciplina": "Língua Portuguesa",
+      "assuntos": ["Coesão / Conectivos"],
+      "enunciado": "Na frase 'Embora estivesse cansada, Sofia concluiu a revisão', a palavra 'embora' estabelece uma relação de:",
+      "alternativas": {"A": "causa", "B": "finalidade", "C": "consequência", "D": "concessão", "E": "comparação"},
+      "gabarito": "D",
+      "explicacao": "Embora introduz uma circunstância que poderia impedir a ação, mas não a impede: relação de concessão."
+    },
+    {
+      "numero": 11,
+      "disciplina": "Informática",
+      "assuntos": ["Segurança da informação / Backup"],
+      "enunciado": "Qual medida contribui para recuperar o acervo de estudo após uma falha no dispositivo principal?",
+      "alternativas": {"A": "Salvar todos os arquivos somente em uma pasta.", "B": "Desativar atualizações do sistema.", "C": "Manter uma cópia de segurança separada e testar a restauração.", "D": "Renomear os arquivos com frequência.", "E": "Compartilhar a senha do dispositivo."},
+      "gabarito": "C",
+      "explicacao": "Uma cópia separada reduz o risco de perder tudo na mesma falha. Testar a restauração verifica se o backup pode ser utilizado."
+    },
+    {
+      "numero": 12,
+      "disciplina": "Informática",
+      "assuntos": ["Segurança da informação / Engenharia social"],
+      "enunciado": "Um e-mail inesperado pede que o estudante informe a senha de sua conta por meio de um link. Qual conduta é mais adequada?",
+      "alternativas": {"A": "Não usar o link e confirmar a solicitação por um canal oficial independente.", "B": "Responder ao e-mail com a senha.", "C": "Enviar o link aos colegas sem verificar.", "D": "Informar a senha em qualquer página com logotipo semelhante.", "E": "Desativar a proteção do navegador para abrir o link."},
+      "gabarito": "A",
+      "explicacao": "Verificar a solicitação por um canal oficial independente evita entregar credenciais em uma possível tentativa de fraude."
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+RELATÓRIO HISTÓRICO DA EDIÇÃO 1.3.1. Para a validação atual, consulte VALIDACAO.md na raiz.
+
 BANCO DE QUESTOES 1.3.1 - RAILWAY PRIVADO
 Validacao: 02/10/2026
 

@@ -43,7 +43,14 @@ class OnlineTest(unittest.TestCase):
     def post(self,rota,dados,token):
         return self.c.post(rota,base_url='https://localhost',json=dados,headers={'X-Local-Token':token,'Origin':'https://localhost'})
     def acervo(self):
-        pdf=next((ROOT/'provas_entrada').glob('*.pdf'));sha=identidade_pdf(pdf)
+        # Fixture original gerada no diretório temporário: o teste não depende
+        # de provas reais de bancas nem distribui documentos de terceiros.
+        import pymupdf
+        pdf=Path(self.tmp.name)/'fixture-online.pdf'
+        with pymupdf.open() as doc:
+            page=doc.new_page();page.insert_text((72,72),'Documento sintetico de teste')
+            doc.save(pdf)
+        sha=identidade_pdf(pdf)
         shutil.copyfile(pdf,self.core.fontes/(sha+'.pdf'))
         self.core.banco.registrar_prova({'id':sha,'arquivo':pdf.name},[{'id':'online1','numero':1,
             'enunciado_candidato':'No Microsoft Excel, identifique a funcao que soma os valores.',
@@ -111,6 +118,17 @@ class OnlineTest(unittest.TestCase):
         self.assertNotIn(SENHA.encode(),zipr.data)
         pdf=self.c.get('/pdf/'+q['prova_id']+'.pdf',base_url='https://localhost')
         self.assertEqual(pdf.status_code,200);self.assertTrue(pdf.data.startswith(b'%PDF'))
+    def test_demonstracao_online_autenticada_e_idempotente(self):
+        self.assertEqual(self.c.post('/api/demo',json={},base_url='https://localhost').status_code,401)
+        token=self.login()
+        self.assertEqual(self.post('/api/demo',{},'token-invalido').status_code,403)
+        primeiro=self.post('/api/demo',{},token)
+        self.assertEqual(primeiro.status_code,200)
+        self.assertEqual(primeiro.json['adicionadas'],12)
+        segundo=self.post('/api/demo',{},token)
+        self.assertEqual(segundo.json['adicionadas'],0)
+        painel=self.c.get('/api/painel',base_url='https://localhost').json
+        self.assertEqual(painel['questoes']['prontas'],12)
     def test_upload_pdf_autenticado_e_json_invalido_recusado(self):
         token=self.login();data=b'%PDF-1.7\nFixture sintetica'
         r=self.c.post('/api/enviar-pdf?nome=fixture.pdf',data=data,base_url='https://localhost',headers={'X-Local-Token':token},content_type='application/pdf')

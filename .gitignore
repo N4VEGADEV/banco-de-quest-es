@@ -1,0 +1,40 @@
+# Ambientes e cache
+.venv/
+.venv_*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+erro_abertura.txt
+erro_instalacao_ia.txt
+.DS_Store
+Thumbs.db
+
+# Credenciais, dados pessoais e cópias de segurança
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+dados/
+acervo/
+backups/
+backup_import*.zip
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.zip
+*.secret
+config_api.json
+servidor.json
+classificacao_ia.json
+modelos/
+dependencias/
+
+# PDFs de terceiros ficam na instalação do usuário, não no Git.
+*.pdf
+!Banco_Questoes_Railway/exemplos/demonstracao.pdf
+Banco_Questoes_Railway/provas_entrada/*
+!Banco_Questoes_Railway/provas_entrada/README.md
