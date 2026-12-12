@@ -1,20 +1,22 @@
-# Banco de Questões 1.3.1 — Railway privado
+# Banco de Questões 1.4.0 — Manual
 
 Aplicativo independente para estudar questões de provas em PDF, com classificação explícita por assunto. Reaproveita os módulos de extração do banco anterior e substitui a seleção por dossiês por consultas às categorias cadastradas. O código-fonte completo do aplicativo acompanha o pacote.
 
-## Publicação e acesso
+## Instalação e acesso
+
+Para uso gratuito e individual, siga o [README principal](../README.md). Abra o aplicativo em loopback, sem conta. Para hospedagem privada com login, siga o guia abaixo.
 
 Siga **GUIA_RAILWAY.md** para enviar o código ao GitHub, publicar pelo Dockerfile, conectar o volume `/data` e configurar sua conta. Acesse o endereço HTTPS do serviço e entre com seu usuário e senha de administrador. Este manual explica as funções de estudo depois do login.
 
-O banco e os PDFs ficam em `/data/acervo`, no volume do Railway. A interface não carrega fontes ou scripts de terceiros. A classificação opcional por Claude envia o conteúdo textual das questões ao fornecedor configurado e exige chave e eventual saldo; consulte `GUIA_API_CLAUDE.md`. A classificação por regras funciona sem API. O modelo E5 da edição local não é instalado por este Dockerfile.
+No modo local o banco e os PDFs ficam em `dados/` (ou na pasta escolhida). Na hospedagem Railway, ficam em `/data/acervo`, no volume do serviço. A interface não carrega fontes ou scripts de terceiros. A classificação opcional por Claude envia o conteúdo textual das questões ao fornecedor configurado e exige chave e eventual saldo; consulte `GUIA_API_CLAUDE.md`. A classificação por regras funciona sem API. O modelo E5 da edição local não é instalado por este Dockerfile.
 
 O pacote online tem uma conta privada de administrador. Não há cadastro público nem separação de histórico por estudante. Mantenha uma réplica do serviço.
 
 ## 1. Importar provas
 
-Em **Provas e importação**, selecione um ou vários PDFs. Alternativamente, coloque arquivos em `provas_entrada` e clique em **Ler pasta provas_entrada**. Duas provas enviadas anteriormente pelo usuário estão nessa pasta para o primeiro teste.
+Em **Provas e importação**, selecione um ou vários PDFs. Alternativamente, coloque arquivos em `provas_entrada` e clique em **Ler pasta provas_entrada**. A pasta começa vazia. Para experimentar sem provas de terceiros, pressione **Carregar demonstração** na Visão geral: 12 questões originais, com gabaritos autorais e comentários, são adicionadas sem duplicar suas respostas.
 
-Cada arquivo é identificado pelo conteúdo (SHA-256). Reimportar o mesmo PDF preserva as questões editadas e o histórico. A cópia original fica em `/data/acervo/fontes`; uma cópia ausente ou divergente pode ser restaurada enviando novamente o PDF íntegro. A interface confere sua integridade antes de exibi-la.
+Cada arquivo é identificado pelo conteúdo (SHA-256). Reimportar o mesmo PDF preserva as questões editadas e o histórico. A cópia original fica na subpasta `fontes` da pasta de dados; uma cópia ausente ou divergente pode ser restaurada enviando novamente o PDF íntegro. A interface confere sua integridade antes de exibi-la.
 
 O processamento ocorre por arquivo. É possível parar depois do arquivo atual. Fechar a página não interrompe a importação; reiniciar ou publicar o serviço encerra o processo em andamento. Arquivos já concluídos permanecem gravados e podem ser reconhecidos numa nova importação.
 
@@ -63,13 +65,14 @@ Em **Provas e importação → Gabarito**, escolha a prova e cole uma linha por 
 3;X
 ```
 
-Essas linhas são apenas exemplo de formato. **Não são gabaritos das provas incluídas.** X significa anulada. Também é aceito `1 A`. Não há reconhecimento automático de PDF de gabarito nesta versão.
+Essas linhas são apenas exemplo de formato. **Não são gabaritos de nenhuma prova.** X significa anulada. Também é aceito `1 A`. Não há reconhecimento automático de PDF de gabarito nesta versão.
 
 Informe a fonte oficial e confira cargo, ano, número, tipo/cor de caderno e eventual versão definitiva. Gere a prévia, confira as alterações e confirme o vínculo antes de salvar. Números repetidos, questões ausentes e alternativas inexistentes são recusados. Você também pode cadastrar um gabarito individual no editor.
 
 Os estados disponíveis são:
 
-- **Oficial conferido**: utilizado para correção e aproveitamento.
+- **Oficial conferido**: utilizado para correção e aproveitamento, com fonte da banca.
+- **Autoral conferido**: utilizado para correção de material com autoria e fonte conhecidas, distinto de um gabarito oficial de banca.
 - **Informado, não oficial**: exibido depois da tentativa, mas não entra no cálculo de acertos.
 - **Sem gabarito**: a tentativa é salva sem acerto/erro.
 - **Anulada**: não gera acerto/erro.
@@ -86,7 +89,7 @@ Abra **Responder**, marque uma alternativa e clique em **Responder**. O resultad
 
 - Erro ou chute: revisão disponível no dia seguinte.
 - Acerto: revisão em 7 a 10 dias, conforme a preferência.
-- Sem gabarito oficial: sem acerto/erro; só é agendada para o dia seguinte se marcada como chute.
+- Sem gabarito validado (oficial ou autoral): sem acerto/erro; só é agendada para o dia seguinte se marcada como chute.
 
 O intervalo não bloqueia o acesso manual. Ative **Respeitar intervalo de revisão** para aplicá-lo ao filtro. **Revisão disponível hoje** reúne o que já venceu. As datas seguem o relógio local do computador.
 
@@ -100,7 +103,7 @@ Respostas são gravadas ao clicar **Salvar e avançar**, ao navegar entre os nú
 
 O simulado pode ser retomado. Seu conteúdo e gabaritos ficam congelados na criação; alterações posteriores no banco não modificam a sessão. O cronômetro mostra o tempo transcorrido desde o início, incluindo pausas. Não há encerramento automático por tempo.
 
-Ao finalizar, só as questões respondidas geram tentativas. Questões em branco e respostas sem gabarito oficial não entram no aproveitamento. Uma segunda finalização não duplica as tentativas.
+Ao finalizar, só as questões respondidas geram tentativas. Questões em branco e respostas sem gabarito validado não entram no aproveitamento. Uma segunda finalização não duplica as tentativas.
 
 ## 7. Backup e restauração
 
@@ -115,7 +118,7 @@ A exportação JSON da tela Questões contém os registros selecionados pelo fil
 ## Limites desta entrega
 
 - A classificação local usa E5 quantizado, comandos explícitos e cabeçalhos; é um piloto conservador. Claude por API é opcional e valida respostas contra o catálogo. Ambos podem errar; assuntos incertos ficam como sugestões. Não há inferência por dossiê nem geração de respostas ou gabaritos.
-- A extração não é universal, não faz OCR e não comprova integridade sem revisão. A nova integração foi validada em duas amostras Cesgranrio, não em todas as provas do acervo anterior.
+- A extração não é universal, não faz OCR e não comprova integridade sem revisão. A edição anterior foi validada em duas amostras Cesgranrio; esta distribuição substitui documentos reais por amostras originais e testes sintéticos. Isso não equivale a validar todos os formatos de provas.
 - Não foi implementada migração automática do histórico do aplicativo principal. Os projetos têm bancos e pastas independentes.
 - Não há cópia do acervo, comentários de professores, comunidade ou conteúdo do Qconcursos.
 - A integração API foi exercitada com fornecedor HTTP simulado. O acesso privado passou nos testes locais, inclusive com Gunicorn real; a imagem Docker, a publicação na sua conta Railway e a conexão com sua chave ainda precisam ser confirmadas.
@@ -125,7 +128,7 @@ A exportação JSON da tela Questões contém os registros selecionados pelo fil
 
 `banco.py` contém o modelo e as regras; `servidor.py` contém as rotas reaproveitadas da edição local. `online.py` protege essas rotas com login; `wsgi.py` e `gunicorn.conf.py` configuram o servidor público. `web/` e `templates/` contêm a interface. Os módulos `importador.py`, `cesgranrio.py`, `contextos.py`, `leitura_isolada.py`, `recorte_isolado.py` e `fontes_pdf.py` foram reaproveitados do projeto anterior.
 
-Execute `python -m unittest testes testes_ia testes_v12 testes_api testes_online` para os testes de regras,
+Execute `python -m unittest testes testes_ia testes_v12 testes_api testes_demonstracao testes_online` para os testes de regras,
 persistência, classificador híbrido, integração de API e acesso privado. Esses testes usam dados sintéticos
 temporários, sem alterar a pasta de dados do aplicativo.
 

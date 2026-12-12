@@ -1,8 +1,8 @@
-# Banco de Questões — Railway, acesso privado
+# Banco de Questões — Hospedagem privada
 
-Esta entrega adapta o Banco de Questões Local 1.3 para publicar no Railway com **uma conta de administrador**. Login, logout, sessões revogáveis, proteção das rotas, importação de PDFs, classificação por API, estudo, histórico e backups estão incluídos.
+Esta edição preserva a adaptação do Banco de Questões Local para publicar no Railway com **uma conta de administrador**. Login, logout, sessões revogáveis, proteção das rotas, importação de PDFs, classificação por API, estudo, histórico e backups estão incluídos.
 
-**Comece por [GUIA_RAILWAY.md](GUIA_RAILWAY.md).** Ele mostra como enviar esta pasta ao seu repositório, conectar o Railway, criar o volume, configurar as credenciais e gerar o endereço do site. Não envie o ZIP como único arquivo do repositório: envie a pasta extraída.
+Para usar gratuitamente no próprio computador, veja o [README da raiz](../README.md). **Para hospedagem, comece por [GUIA_RAILWAY.md](GUIA_RAILWAY.md).** Ele mostra como enviar esta pasta ao seu repositório, conectar o Railway, criar o volume, configurar as credenciais e gerar o endereço do site. Não envie o ZIP como único arquivo do repositório: envie a pasta extraída.
 
 Credenciais são definidas em **Variables do Railway**, nunca neste README ou no código:
 
@@ -36,7 +36,7 @@ Com Python 3.12 e as dependências instaladas:
 
 ```bash
 pip install -r requirements-railway.txt
-python -m unittest testes testes_ia testes_v12 testes_api testes_online
+python -m unittest testes testes_ia testes_v12 testes_api testes_demonstracao testes_online
 ```
 
-Os testes de servidor Gunicorn exigem Linux. Não usam conta de hospedagem nem chave real de IA. Esta entrega foi exercitada localmente; a publicação efetiva será feita por você na sua conta do Railway.
+Os testes de servidor Gunicorn exigem Linux. Não usam conta de hospedagem nem chave real de IA. Veja o relatório de validação na raiz. A publicação efetiva no Railway depende da configuração da sua própria conta. A demonstração autoral substitui as provas de terceiros na distribuição.

@@ -32,6 +32,11 @@ def identidade_pdf(path):
     return h.hexdigest()
 
 
+# Gabaritos autorais são diferentes de gabaritos oficiais de bancas, mas
+# ambos podem ser utilizados para correção quando a fonte está cadastrada.
+GABARITOS_CORRIGIVEIS = ('oficial', 'autoral')
+
+
 class Banco:
     def __init__(self, pasta):
         self.pasta = Path(pasta)
@@ -137,6 +142,40 @@ class Banco:
             c.execute('INSERT INTO importacoes(arquivo,novas,erro,criado) VALUES(?,?,?,?)', (p['arquivo'],novas,erro,agora()))
         return novas
 
+    def registrar_demonstracao(self, p, questoes):
+        """Insere o material autoral distribuído com o projeto, de forma atômica.
+
+        Repetir a instalação não altera questões já existentes, edições,
+        anotações, histórico ou simulados. Não é uma rota de importação de
+        dados arbitrários: a chamada recebe somente a amostra local do projeto.
+        """
+        novas = 0
+        with self.con() as c:
+            anterior = c.execute('SELECT erro FROM provas WHERE id=?', (p['id'],)).fetchone()
+            c.execute('''INSERT OR IGNORE INTO provas(id,nome,banca,ano,orgao,caderno,arquivo,paginas,erro,criado)
+                VALUES(?,?,?,?,?,?,?,?,?,?)''', (p['id'], p['nome'], 'Material autoral', p['ano'],
+                'Banco de Questões', p['caderno'], p['arquivo'], p['paginas'], '', agora()))
+            for item in questoes:
+                numero = item['numero']
+                if c.execute('SELECT 1 FROM questoes WHERE prova_id=? AND numero=?', (p['id'], numero)).fetchone():
+                    continue
+                q = dict(item, id=f"DEMO-{p['id'][:16]}-{numero:03d}", prova_id=p['id'],
+                         contexto='', segmentos_contexto=[], original={}, alertas=[],
+                         revisao='apta', classificacao='revisada', conferida=True,
+                         status_gabarito='autoral', fonte_gabarito='Demonstração autoral do Banco de Questões (v1)',
+                         modo_visual=False)
+                self._validar(q)
+                self._gravar(c, q, criar=True)
+                novas += 1
+            # Se o próprio PDF tiver sido enviado antes, a amostra agora tem
+            # um caminho de leitura próprio, sem depender dos perfis de banca.
+            if novas and anterior and anterior['erro']:
+                c.execute("UPDATE provas SET erro='',paginas=? WHERE id=?", (p['paginas'], p['id']))
+            if novas:
+                c.execute('INSERT INTO importacoes(arquivo,novas,erro,criado) VALUES(?,?,?,?)',
+                          (p['arquivo'], novas, '', agora()))
+        return novas
+
     def salvar_prova(self, p):
         with self.con() as c:
             if not c.execute('SELECT 1 FROM provas WHERE id=?',(p['id'],)).fetchone():
@@ -196,12 +235,14 @@ class Banco:
         if q.get('classificacao') in ('revisada','automatica') and (not q.get('disciplina','').strip() or not q.get('assuntos')):
             raise ValueError('Uma classificação revisada precisa de disciplina e pelo menos um assunto.')
         status = q.get('status_gabarito','sem')
-        if status not in ('sem','oficial','informado','anulada'):
+        if status not in ('sem','oficial','autoral','informado','anulada'):
             raise ValueError('Situação de gabarito inválida.')
-        if status in ('oficial','informado') and q.get('gabarito') not in alts:
+        if status in (*GABARITOS_CORRIGIVEIS,'informado') and q.get('gabarito') not in alts:
             raise ValueError('O gabarito precisa corresponder a uma alternativa existente.')
         if status == 'oficial' and not q.get('fonte_gabarito','').strip():
             raise ValueError('Informe a fonte do gabarito oficial e confira a prova/caderno correspondente.')
+        if status == 'autoral' and not q.get('fonte_gabarito','').strip():
+            raise ValueError('Identifique o material autoral e a fonte do gabarito conferido.')
         if status in ('sem','anulada'):
             q['gabarito'] = ''
         for key in ('segmentos','segmentos_contexto'):
@@ -292,7 +333,9 @@ class Banco:
         elif estado == 'revisar': cond.append('t.proxima IS NOT NULL AND t.proxima<=?');args.append(date.today().isoformat())
         if f.get('evitar_recentes'):
             cond.append('(t.proxima IS NULL OR t.proxima<=?)'); args.append(date.today().isoformat())
-        if f.get('gabarito'):
+        if f.get('gabarito') == 'validado':
+            cond.append("json_extract(q.dados,'$.status_gabarito') IN ('oficial','autoral')")
+        elif f.get('gabarito'):
             cond.append("json_extract(q.dados,'$.status_gabarito')=?");args.append(f['gabarito'])
         return ' AND '.join(cond), args
 
@@ -381,7 +424,7 @@ class Banco:
         escolha = b.get('escolha','')
         if escolha not in q.get('alternativas',{}):
             raise ValueError('Escolha uma alternativa válida.')
-        key = q.get('gabarito','') if q.get('status_gabarito') == 'oficial' else ''
+        key = q.get('gabarito','') if q.get('status_gabarito') in GABARITOS_CORRIGIVEIS else ''
         correta = int(escolha == key) if key else None
         chute = bool(b.get('chute')); seconds = max(0,min(86400,int(b.get('segundos',0))))
         intervalo = int(c.execute("SELECT valor FROM meta WHERE chave='intervalo'").fetchone()[0])

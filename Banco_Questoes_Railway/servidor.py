@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlparse
 from banco import Banco, agora, identidade_pdf
 
 ROOT = Path(__file__).resolve().parent
-VERSAO = '1.3.1'
+VERSAO = '1.4.0'
 
 
 class Aplicacao:
@@ -49,6 +49,13 @@ class Aplicacao:
         problema = verificar(path,id)
         if problema: raise ValueError(problema)
         return path
+
+    def carregar_demonstracao(self):
+        from demonstracao import carregar
+        with self.job_lock:
+            if self.job['ativo'] or self.ia.job['ativo']:
+                raise ValueError('Aguarde a importação ou classificação terminar antes de carregar a demonstração.')
+            return carregar(self.banco, self.fontes)
 
     def importar(self, nomes=None):
         with self.job_lock:
@@ -167,7 +174,7 @@ def handler(app):
             p = urlparse(self.path); qs = {k:v[-1] for k,v in parse_qs(p.query).items()}
             try:
                 if p.path == '/api/inicio':
-                    self._enviar({'token':app.token,'versao':VERSAO,'catalogo':app.banco.catalogo(),'provas':app.banco.provas(),'cadernos':app.banco.cadernos()})
+                    self._enviar({'token':app.token,'versao':VERSAO,'online':False,'catalogo':app.banco.catalogo(),'provas':app.banco.provas(),'cadernos':app.banco.cadernos()})
                 elif p.path == '/api/painel':self._enviar(app.banco.painel())
                 elif p.path == '/api/questoes':
                     f = json.loads(qs.get('filtro','{}'));self._enviar(app.banco.listar(f))
@@ -243,6 +250,7 @@ def handler(app):
                 elif p.path == '/api/caderno':result=app.banco.caderno(b)
                 elif p.path == '/api/prova':result=app.banco.salvar_prova(b)
                 elif p.path == '/api/importar':result=app.importar(b.get('nomes'))
+                elif p.path == '/api/demo':result=app.carregar_demonstracao()
                 elif p.path == '/api/parar-importacao':app.job['parar']=True;result={'ok':True}
                 elif p.path == '/api/ia/iniciar':result=app.ia.iniciar(b)
                 elif p.path == '/api/ia/pausar':result=app.ia.pausar()
@@ -275,8 +283,9 @@ def main():
     except OSError:
         raise SystemExit('A porta '+str(args.porta)+' já está em uso. Feche a outra janela do Banco Local ou escolha --porta 8768.')
     server.daemon_threads=True
-    lockfile=app.pasta/'servidor.json';lockfile.write_text(json.dumps({'pid':os.getpid(),'porta':args.porta}),encoding='utf-8')
-    url=f'http://127.0.0.1:{args.porta}'
+    porta=server.server_port
+    lockfile=app.pasta/'servidor.json';lockfile.write_text(json.dumps({'pid':os.getpid(),'porta':porta}),encoding='utf-8')
+    url=f'http://127.0.0.1:{porta}'
     print('\nBanco de Questões Local '+VERSAO+'\n'+url+'\nMantenha esta janela aberta. Ctrl+C encerra.\n',flush=True)
     if not args.sem_navegador:webbrowser.open(url)
     try:server.serve_forever()

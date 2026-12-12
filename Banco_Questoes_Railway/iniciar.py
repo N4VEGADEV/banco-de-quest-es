@@ -1,5 +1,4 @@
-"""Prepara o ambiente privado e abre o banco. Execute por ABRIR.bat."""
-import importlib.util
+"""Prepara um ambiente isolado e abre o banco local em Windows, Linux ou macOS."""
 import os
 import platform
 import subprocess
@@ -32,7 +31,12 @@ def main():
         else:
             print('Esta plataforma precisa de internet apenas para instalar a dependencia.',flush=True)
             subprocess.run(args+['PyMuPDF==1.26.6'],check=True)
-    subprocess.run([str(python),str(ROOT/'servidor.py')],cwd=ROOT,check=True)
+    # As opções são repassadas ao servidor local (porta, pasta de dados e
+    # abertura do navegador). --install-only é útil para preparar offline.
+    if '--install-only' in sys.argv[1:]:
+        print('Ambiente preparado. Execute novamente sem --install-only para abrir.',flush=True)
+        return
+    subprocess.run([str(python),str(ROOT/'servidor.py'),*sys.argv[1:]],cwd=ROOT,check=True)
 
 
 if __name__=='__main__':

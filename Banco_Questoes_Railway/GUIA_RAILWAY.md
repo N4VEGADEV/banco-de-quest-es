@@ -4,11 +4,9 @@ Esta versão tem uma conta de administrador, com acesso privado ao acervo inteir
 
 ## 1. Enviar ao seu GitHub
 
-1. Extraia o ZIP. Você verá a pasta **Banco_Questoes_Railway**.
-2. Abra o repositório que deseja usar, de preferência privado.
-3. Na aba **Code**, clique em **Add file → Upload files**.
-4. Arraste a pasta **Banco_Questoes_Railway inteira** para a página. Assim ela entra como uma subpasta e preserva os arquivos que já estavam no repositório.
-5. Confira os arquivos e clique em **Commit changes**.
+1. Use o repositório original ou um fork que mantenha a pasta **Banco_Questoes_Railway**.
+2. Se publicar uma versão modificada, mantenha os avisos de licença e confirme que contém apenas código e exemplos autorizados.
+3. Não envie seu acervo pessoal nem credenciais junto com o código.
 
 Ao terminar, estes caminhos devem existir no GitHub:
 
@@ -19,7 +17,7 @@ Ao terminar, estes caminhos devem existir no GitHub:
 - `Banco_Questoes_Railway/web/app.js`
 - `Banco_Questoes_Railway/templates/login.html`
 
-Envie o conteúdo extraído, não apenas o ZIP. Não envie sua pasta de dados local, backup, chave de API ou arquivo com senha ao GitHub. O pacote entregue contém código e duas provas de exemplo, sem seu banco pessoal.
+Envie o conteúdo extraído, não apenas o ZIP. Não envie sua pasta de dados local, backup, chave de API ou arquivo com senha ao GitHub. A edição aberta contém código e uma demonstração autoral opcional, sem seu banco pessoal ou provas de terceiros.
 
 Se você preferir colocar os arquivos diretamente na raiz de um repositório dedicado a esta versão, deixe o Root Directory do Railway vazio na etapa seguinte. O restante da configuração é igual.
 
@@ -135,7 +133,7 @@ railway volume files --volume VOLUME upload "C:\caminho\seu_backup.zip" /backup_
 
 O arquivo recebido é validado antes da substituição. O ZIP aplicado é renomeado para `backup_importado_DATA_HORA.zip`, e a pasta anterior fica em `dados_antes_restauracao_DATA_HORA`. Se o backup for inválido, a publicação falha sem substituir o acervo; remova ou corrija o arquivo para tentar novamente. Seus arquivos pessoais ficam no volume, fora do código.
 
-Se preferir começar com o banco vazio, basta entrar em **Provas e importação** e enviar PDFs pelo site. Para o primeiro teste, as duas provas de exemplo podem ser importadas por **Ler pasta provas_entrada**.
+Se preferir começar com o banco vazio, basta entrar em **Provas e importação** e enviar PDFs pelo site. Para o primeiro teste, escolha **Carregar demonstração** na Visão geral. São questões autorais que não exigem um PDF de banca ou uma chave de IA.
 
 ## 8. Conferir a publicação
 
